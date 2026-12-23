@@ -9,6 +9,7 @@ import { getProfile, getProjects, hasCaseStudy } from "@/lib/content";
 import { paragraphs } from "@/lib/format";
 import { pageMetadata } from "@/lib/metadata";
 import { pageLocale } from "@/lib/page";
+import { projectTone, tones } from "@/lib/tone";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
@@ -41,6 +42,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ProjectPage({ params }: Props) {
   const locale = await pageLocale(params);
   const [t, { project, next }] = await Promise.all([getTranslations("projects"), findProject((await params).slug)]);
+  const tone = tones[projectTone(project.slug)];
   const [cover, ...gallery] = project.images;
   const sections = [
     { title: t("problem"), text: project.problem[locale] },
@@ -50,59 +52,66 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <article>
-      <header className="shell pt-10 pb-10 md:pt-16 md:pb-14">
-        <h1 className="text-title">{project.title[locale]}</h1>
-        <p className="mt-5 max-w-[44rem] text-lg md:text-xl">{project.summary[locale]}</p>
+      <header data-hero className={tone}>
+        <div className={`shell pt-10 md:pt-16 ${cover ? "pb-36 md:pb-72" : "pb-14 md:pb-20"}`}>
+          <h1 className="text-title">{project.title[locale]}</h1>
+          <p className="mt-4 max-w-[44rem] text-lg md:text-xl">{project.summary[locale]}</p>
+          {(project.liveUrl || project.repoUrl) && (
+            <div className="mt-8 flex flex-wrap gap-3">
+              {project.liveUrl && (
+                <ExternalLink href={project.liveUrl} className="button">
+                  {t("live")}
+                </ExternalLink>
+              )}
+              {project.repoUrl && (
+                <ExternalLink href={project.repoUrl} className="button button-quiet">
+                  {t("code")}
+                </ExternalLink>
+              )}
+            </div>
+          )}
+        </div>
       </header>
 
       {cover && (
-        <div className="shell">
+        <div className="shell -mt-24 md:-mt-60">
           <Image
             src={cover.src}
             width={cover.width}
             height={cover.height}
             alt={cover.alt[locale]}
             preload
-            sizes="(min-width: 80rem) 77rem, 94vw"
-            className="w-full rounded-[4px] border border-line bg-surface"
+            sizes="(min-width: 76rem) 66rem, 90vw"
+            className="w-full rounded-2xl bg-surface md:rounded-[2rem]"
           />
         </div>
       )}
 
       <div className="shell grid gap-12 py-14 md:grid-cols-[15rem_minmax(0,1fr)] md:gap-20 md:py-20">
-        <dl className="grid content-start gap-5 text-sm">
-          <div>
-            <dt className="text-muted">{t("year")}</dt>
-            <dd className="text-base">{project.year}</dd>
-          </div>
-          <div>
-            <dt className="text-muted">{t("stack")}</dt>
-            <dd className="text-base">{project.technologies.join(" / ")}</dd>
-          </div>
-          {(project.liveUrl || project.repoUrl || project.codePrivate) && (
+        <div>
+          <dl className="grid content-start gap-6">
             <div>
-              <dt className="text-muted">{t("links")}</dt>
-              <dd className="flex flex-col items-start text-base">
-                {project.liveUrl && (
-                  <ExternalLink href={project.liveUrl} className="link min-h-11">
-                    {t("live")}
-                  </ExternalLink>
-                )}
-                {project.repoUrl && (
-                  <ExternalLink href={project.repoUrl} className="link min-h-11">
-                    {t("code")}
-                  </ExternalLink>
-                )}
-                {project.codePrivate && !project.repoUrl && <span className="text-muted">{t("codePrivate")}</span>}
+              <dt className="text-sm text-muted">{t("year")}</dt>
+              <dd className="text-2xl font-black tabular-nums">{project.year}</dd>
+            </div>
+            <div>
+              <dt className="text-sm text-muted">{t("stack")}</dt>
+              <dd className="mt-2 flex flex-wrap gap-2">
+                {project.technologies.map((technology) => (
+                  <span key={technology} className="rounded-full bg-surface px-3.5 py-1 font-bold">
+                    {technology}
+                  </span>
+                ))}
               </dd>
             </div>
-          )}
-        </dl>
+          </dl>
+          {project.codePrivate && !project.repoUrl && <p className="mt-6 text-base text-muted">{t("codePrivate")}</p>}
+        </div>
 
-        <div className="grid max-w-[44rem] gap-12">
+        <div className="grid max-w-[44rem] gap-14">
           {sections.map((section) => (
             <section key={section.title}>
-              <h2 className="text-2xl md:text-3xl">{section.title}</h2>
+              <h2 className="text-section">{section.title}</h2>
               {paragraphs(section.text).map((paragraph) => (
                 <p key={paragraph} className="mt-4 md:text-lg">
                   {paragraph}
@@ -118,20 +127,22 @@ export default async function ProjectPage({ params }: Props) {
               height={image.height}
               alt={image.alt[locale]}
               sizes="(min-width: 48rem) 44rem, 94vw"
-              className={`rounded-[4px] border border-line ${image.height > image.width ? "w-full max-w-80" : "w-full"}`}
+              className={`rounded-[2rem] ${image.height > image.width ? "w-full max-w-80 border-8 border-night" : "w-full"}`}
             />
           ))}
         </div>
       </div>
 
       {next && (
-        <nav aria-label={t("next")} className="shell pb-20">
-          <Link href={`/projects/${next.slug}`} className="group flex items-center justify-between gap-6 border-y border-line py-8 hover:text-accent">
+        <nav aria-label={t("next")} className={tones[projectTone(next.slug)]}>
+          <Link href={`/projects/${next.slug}`} className="group shell flex flex-col items-start justify-between gap-6 py-14 sm:flex-row sm:items-center md:py-24">
             <span>
-              <span className="block text-sm text-muted">{t("next")}</span>
-              <span className="mt-1 block font-display text-2xl md:text-3xl">{next.title[locale]}</span>
+              <span className="block font-bold">{t("next")}</span>
+              <span className="mt-2 block text-2xl leading-tight font-black sm:text-title">{next.title[locale]}</span>
             </span>
-            <ArrowIcon />
+            <span className="grid size-16 shrink-0 place-items-center rounded-full bg-accent text-on-accent transition-transform duration-300 group-hover:translate-x-2 md:size-20 [&_svg]:size-7">
+              <ArrowIcon />
+            </span>
           </Link>
         </nav>
       )}

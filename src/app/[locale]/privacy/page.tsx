@@ -28,8 +28,8 @@ export default async function PrivacyPage({ params }: Props) {
   const [t, profile] = await Promise.all([getTranslations("privacy"), getProfile()]);
   return (
     <>
-      <PageTitle title={t("title")} />
-      <div className="shell pb-24">
+      <PageTitle title={t("title")} tone="sky" />
+      <div className="shell py-14 md:py-20">
         <div className="grid max-w-[44rem] gap-10">
           {sections.map((section) => (
             <section key={section}>

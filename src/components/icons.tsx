@@ -36,3 +36,41 @@ export const MenuIcon = ({ open }: { open: boolean }) => (
     <path d={open ? "M5 5l14 14M19 5 5 19" : "M3 8h18M3 16h18"} />
   </svg>
 );
+
+export const PauseIcon = () => (
+  <svg {...base} strokeWidth={2.4}>
+    <path d="M7 5v10M13 5v10" />
+  </svg>
+);
+
+export const PlayIcon = () => (
+  <svg {...base}>
+    <path d="M6.500 4.500v11l9-5.500z" fill="currentColor" />
+  </svg>
+);
+
+const cloud = "M14 38a9 9 0 0 1 0-18 13 13 0 0 1 25-2 10 10 0 0 1 0 20z";
+
+/** Small weather pictures in the site's own colours. */
+export const WeatherIcon = ({ sky, size }: { sky: "sunny" | "cloudy" | "rainy"; size: number }) => (
+  <svg width={size} height={size} viewBox="0 0 54 54" aria-hidden className="shrink-0">
+    {sky === "sunny" && (
+      <>
+        <circle cx="27" cy="27" r="11" fill="#ffd02f" />
+        <path d="M27 6v5M27 43v5M6 27h5M43 27h5M12.200 12.200l3.500 3.500M38.300 38.300l3.500 3.500M41.800 12.200l-3.500 3.500M15.700 38.300l-3.500 3.500" stroke="#ffd02f" strokeWidth="4" strokeLinecap="round" />
+      </>
+    )}
+    {sky === "cloudy" && (
+      <>
+        <circle cx="37" cy="17" r="9" fill="#ffd02f" />
+        <path d={cloud} fill="#fff" stroke="#10122e" strokeWidth="2.500" transform="translate(0 6)" />
+      </>
+    )}
+    {sky === "rainy" && (
+      <>
+        <path d="M17 41l-2.500 7M27 41l-2.500 7M37 41l-2.500 7" stroke="#2b37e3" strokeWidth="4" strokeLinecap="round" />
+        <path d={cloud} fill="#10122e" transform="translate(0 -4)" />
+      </>
+    )}
+  </svg>
+);

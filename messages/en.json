@@ -28,7 +28,7 @@
     "DATA": "Databases",
     "TOOL": "Tools",
     "learning": "learning",
-    "note": "Choose an underlined technology to see the projects that use it."
+    "note": "Choose a technology with an arrow to see the projects that use it."
   },
   "projects": {
     "title": "Projects",
@@ -151,5 +151,39 @@
     "greeting": "Hello {name},",
     "body": "Thank you for writing. Your message has arrived, and I will reply to this address once I have read it.",
     "ignore": "If you did not send a message, you can ignore this email."
+  },
+  "demo": {
+    "label": "Words turning into screens",
+    "show": "Show example {number}",
+    "pause": "Stop changing examples",
+    "play": "Change examples automatically",
+    "hint": "Go on, try it. The numbers are samples.",
+    "source": "See {title}",
+    "lineQuote": "I never know what to study next.",
+    "lineTitle": "Your study line",
+    "station": "{name}",
+    "next": "Next stop: {name}",
+    "end": "End of the line",
+    "start": "First stop",
+    "kana": "Kana",
+    "cartQuote": "What does my cart come to?",
+    "cartTitle": "Cart",
+    "lotion": "Face lotion",
+    "lipstick": "Lipstick",
+    "total": "Total",
+    "add": "Add one {name}",
+    "remove": "Remove one {name}",
+    "skyQuote": "Do I need an umbrella on Thursday?",
+    "skyTitle": "This week",
+    "mon": "Mon",
+    "tue": "Tue",
+    "wed": "Wed",
+    "thu": "Thu",
+    "fri": "Fri",
+    "sunny": "sunny",
+    "cloudy": "cloudy",
+    "rainy": "rain",
+    "umbrella": "Take an umbrella",
+    "noUmbrella": "No umbrella needed"
   }
 }

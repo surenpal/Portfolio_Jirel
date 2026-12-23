@@ -119,6 +119,25 @@ test("projects can be filtered, and the filter is in the address", async ({ page
   await expect(page.getByRole("status")).toHaveText("7件");
 });
 
+test("the opening examples can be tried, changed and paused", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto("/en");
+  const demo = page.getByRole("group", { name: "Words turning into screens" });
+  await demo.getByRole("button", { name: "Show example 2" }).click();
+  await expect(demo.getByRole("button", { name: "Change examples automatically" })).toBeVisible();
+  await demo.getByRole("button", { name: "Add one Face lotion" }).click();
+  await expect(demo.getByText("¥6,000")).toBeVisible();
+
+  for (const button of await demo.getByRole("button", { name: /^Show example/ }).all()) {
+    await button.click();
+    const wide = await demo.locator(".scene[data-active=true] .screen").evaluate((screen) => screen.scrollWidth - screen.clientWidth);
+    expect(wide).toBeLessThanOrEqual(0);
+  }
+
+  await demo.getByRole("link", { name: "See SkyCast" }).click();
+  await expect(page).toHaveURL(/\/en\/projects\/skycast$/);
+});
+
 test("the phone menu opens, moves and closes with the keyboard", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/ja");
