@@ -291,9 +291,9 @@ export const sampleCareer: CareerEntry[] = [
     start: "2023-04",
     end: "",
     current: true,
-    title: { ja: "Webアプリケーション開発（フリーランス）", en: "Web application development (freelance)" },
+    title: { ja: "Webアプリケーション開発（独学）", en: "Web application development (self-taught)" },
     description: {
-      ja: "ReactとTypeScriptを中心に、設計から実装、テストまでを一人で担当しています。",
+      ja: "ReactとTypeScriptを中心に、設計から実装、テストまでを一人で行っています。",
       en: "I design, build and test web applications on my own, mainly with React and TypeScript.",
     },
   },
@@ -313,7 +313,7 @@ export const sampleCareer: CareerEntry[] = [
     start: "2021",
     end: "",
     current: false,
-    title: { ja: "名古屋未来テクノロジー専門学校", en: "Nagoya Mirai Technology College" },
+    title: { ja: "名古屋未来工科専門学校", en: "Nagoya Future Engineering College" },
     description: {
       ja: "ITの2年課程を修了。サーバー構築、Java、Python、C言語、アルゴリズムの基礎を学びました。",
       en: "Two-year IT course: servers, Java, Python, C and basic algorithms.",

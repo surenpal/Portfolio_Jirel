@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 
+const resumeFileName = "職務経歴書_ジレルスレンドラ.pdf";
+
 const isDev = process.env.NODE_ENV === "development";
 
 // Pages are prerendered, so a per-request nonce is not possible. Inline scripts
@@ -39,6 +41,11 @@ const nextConfig: NextConfig = {
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
           { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
         ],
+      },
+      {
+        // Without this header the file would be saved as "resume.pdf".
+        source: "/resume.pdf",
+        headers: [{ key: "Content-Disposition", value: `attachment; filename="resume.pdf"; filename*=UTF-8''${encodeURIComponent(resumeFileName)}` }],
       },
     ];
   },
