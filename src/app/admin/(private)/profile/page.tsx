@@ -35,7 +35,7 @@ export default async function ProfileAdmin() {
           text("phone", "Phone"),
           flag("showEmail", "Show the email address"),
           flag("showPhone", "Show the phone number"),
-          flag("showResume", "Offer the résumé PDF"),
+          flag("showResume", "Offer the résumé PDF (add public/resume.pdf first)"),
           flag("phoneIsSample", "This is a sample number", "It is labelled as a sample and cannot be called"),
           text("githubUrl", "GitHub"),
           text("linkedinUrl", "LinkedIn"),

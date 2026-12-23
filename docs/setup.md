@@ -6,8 +6,9 @@ Copy `.env.example` to `.env` for local work. On Vercel, enter the same names un
 
 | Name | Needed for | Value |
 | --- | --- | --- |
-| `SITE_URL` | Links in emails, search metadata, login | The site address without a trailing slash |
-| `DATABASE_URL` | Contact form, admin area | PostgreSQL connection string |
+| `SITE_URL` | Links in emails, search metadata, login | The site address without a trailing slash. Vercel previews use their branch address when it is empty |
+| `DATABASE_URL` | Contact form, admin area | PostgreSQL connection string. Connecting Neon in Vercel sets it |
+| `DATABASE_URL_UNPOOLED` | Migrations, optional | Direct connection string. Connecting Neon in Vercel sets it |
 | `BETTER_AUTH_SECRET` | Contact form, admin area | At least 32 characters: `openssl rand -base64 32` |
 | `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` | Admin area | From your GitHub OAuth app |
 | `ADMIN_GITHUB_ID` | Admin area | Your numeric GitHub id. For `surenpal` it is `147901066` |
@@ -71,7 +72,7 @@ Emails in the tests go to a small mail server that the tests start themselves. N
 Use the admin area. Three things are files instead:
 
 - `public/images/profile.webp`: the photo
-- `public/resume.pdf`: the résumé
+- `public/resume.pdf`: the résumé. There is none at the moment. Add the file, then tick "Offer the résumé PDF" under **Profile** in the admin area
 - `messages/ja.json` and `messages/en.json`: headlines, buttons and other fixed texts
 
 The share images `public/images/og-ja.png` and `og-en.png` contain the headline and the job title. Replace them if either changes.

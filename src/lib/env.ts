@@ -4,8 +4,14 @@ import { z } from "zod";
 // An empty line in .env counts as "not set".
 const optional = z.preprocess((value) => (value === "" ? undefined : value), z.string().optional());
 
+// On a Vercel preview, links and the admin login use the address of the branch.
+const defaultSiteUrl =
+  process.env.VERCEL_ENV === "preview" && process.env.VERCEL_BRANCH_URL
+    ? `https://${process.env.VERCEL_BRANCH_URL}`
+    : "https://sp-dream-developer.vercel.app";
+
 const schema = z.object({
-  SITE_URL: z.preprocess((value) => value || undefined, z.url().default("https://sp-dream-developer.vercel.app")),
+  SITE_URL: z.preprocess((value) => value || undefined, z.url().default(defaultSiteUrl)),
   DATABASE_URL: optional,
   BETTER_AUTH_SECRET: optional.refine((value) => value === undefined || value.length >= 32, {
     error: "BETTER_AUTH_SECRET needs at least 32 characters",

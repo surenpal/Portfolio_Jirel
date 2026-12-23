@@ -11,6 +11,8 @@ export const OWNER_EMAIL = "owner@example.com";
 export const serverEnv = (port: number): Record<string, string> => ({
   SITE_URL: `http://localhost:${port}`,
   DATABASE_URL: TEST_DATABASE_URL,
+  // Migrations prefer this address, so it must never come from a local .env file.
+  DATABASE_URL_UNPOOLED: TEST_DATABASE_URL,
   BETTER_AUTH_SECRET: TEST_SECRET,
   GITHUB_CLIENT_ID: "test-client",
   GITHUB_CLIENT_SECRET: "test-client-secret",
