@@ -1,35 +1,64 @@
 {
-  "name": "lg-ag",
+  "name": "sp-dream-developer",
+  "version": "1.0.0",
   "private": true,
-  "version": "0.0.0",
   "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
+    "dev": "next dev",
+    "build": "prisma generate && next build",
+    "build:vercel": "prisma generate && if [ -n \"$DATABASE_URL\" ]; then npm run db:deploy && npm run db:seed || exit 1; else echo 'DATABASE_URL is empty: building with the sample content, without a database'; fi; npm run build",
+    "start": "next start",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "typecheck": "prisma generate && next typegen && tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "db:up": "docker compose up -d --wait",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate dev",
+    "db:deploy": "prisma migrate deploy",
+    "db:seed": "prisma db seed",
+    "db:prepare-test": "tsx tests/e2e/prepare-database.ts"
   },
   "dependencies": {
-    "@emailjs/browser": "^4.4.1",
-    "@heroicons/react": "^2.2.0",
-    "@tailwindcss/vite": "^4.1.18",
-    "motion": "^12.38.0",
-    "react": "^19.2.0",
-    "react-dom": "^19.2.0",
-    "react-icons": "^5.6.0",
-    "react-type-animation": "^3.2.0",
-    "tailwindcss": "^4.1.18"
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1",
+    "@vercel/analytics": "^2.0.1",
+    "better-auth": "^1.7.31",
+    "next": "^16.5.3",
+    "next-intl": "^4.17.4",
+    "nodemailer": "^11.1.0",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1",
+    "sharp": "^0.35.6",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@eslint/js": "^9.39.1",
-    "@types/react": "^19.2.5",
-    "@types/react-dom": "^19.2.3",
-    "@vitejs/plugin-react": "^5.1.1",
-    "eslint": "^9.39.1",
-    "eslint-plugin-react": "^7.37.5",
-    "eslint-plugin-react-hooks": "^7.0.1",
-    "eslint-plugin-react-refresh": "^0.4.24",
-    "globals": "^16.5.0",
-    "vite": "^7.2.4"
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "1.63.0",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^22.20.8",
+    "@types/nodemailer": "^8.0.2",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/smtp-server": "^3.5.13",
+    "dotenv": "^18.0.10",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.3",
+    "prisma": "^7.10.1",
+    "smtp-server": "^3.23.1",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.16",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "mysql2": "^3.25.0",
+    "effect": "^3.22.6"
   }
 }

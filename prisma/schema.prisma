@@ -1,0 +1,240 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ---------- Site content. Every visitor-facing text has a Japanese and an English column. ----------
+
+/// One row (id 1) with the details of the site owner.
+model Profile {
+  id            Int      @id @default(1)
+  nameJa        String
+  nameEn        String
+  titleJa       String
+  titleEn       String
+  introJa       String
+  introEn       String
+  bioJa         String
+  bioEn         String
+  locationJa    String
+  locationEn    String
+  email         String
+  showEmail     Boolean  @default(true)
+  phone         String   @default("")
+  showPhone     Boolean  @default(false)
+  /// A sample number is labelled as one and is never turned into a call link.
+  phoneIsSample Boolean  @default(false)
+  githubUrl     String   @default("")
+  linkedinUrl   String   @default("")
+  showResume    Boolean  @default(true)
+  updatedAt     DateTime @updatedAt
+}
+
+model Project {
+  id           String         @id @default(cuid())
+  slug         String         @unique
+  year         String
+  titleJa      String
+  titleEn      String
+  summaryJa    String
+  summaryEn    String
+  /// Case study. A project without a problem text has no page of its own.
+  problemJa    String         @default("")
+  problemEn    String         @default("")
+  approachJa   String         @default("")
+  approachEn   String         @default("")
+  learnedJa    String         @default("")
+  learnedEn    String         @default("")
+  liveUrl      String         @default("")
+  repoUrl      String         @default("")
+  /// The code exists but is not public, and the site says so.
+  codePrivate  Boolean        @default(false)
+  featured     Boolean        @default(false)
+  published    Boolean        @default(false)
+  sortOrder    Int            @default(0)
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+  images       ProjectImage[]
+  technologies Technology[]
+
+  @@index([published, sortOrder])
+}
+
+model ProjectImage {
+  id        String  @id @default(cuid())
+  projectId String
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  /// Path of a file in /public, or /media/<id> for an upload.
+  src       String
+  mediaId   String? @unique
+  media     Media?  @relation(fields: [mediaId], references: [id], onDelete: SetNull)
+  width     Int
+  height    Int
+  altJa     String
+  altEn     String
+  sortOrder Int     @default(0)
+
+  @@index([projectId, sortOrder])
+}
+
+/// Uploaded pictures, already resized. Keeping them here avoids a second storage service.
+model Media {
+  id        String        @id @default(cuid())
+  data      Bytes
+  mimeType  String
+  createdAt DateTime      @default(now())
+  image     ProjectImage?
+}
+
+enum TechnologyCategory {
+  FRONTEND
+  BACKEND
+  DATA
+  TOOL
+}
+
+model Technology {
+  id        String             @id @default(cuid())
+  name      String             @unique
+  category  TechnologyCategory
+  learning  Boolean            @default(false)
+  sortOrder Int                @default(0)
+  projects  Project[]
+}
+
+enum CareerKind {
+  WORK
+  EDUCATION
+  CERTIFICATE
+}
+
+model CareerEntry {
+  id            String     @id @default(cuid())
+  kind          CareerKind
+  /// "2023" or "2023-06". Empty when the date is not stated.
+  start         String     @default("")
+  end           String     @default("")
+  current       Boolean    @default(false)
+  titleJa       String
+  titleEn       String
+  descriptionJa String     @default("")
+  descriptionEn String     @default("")
+}
+
+// ---------- Contact form ----------
+
+enum MessageStatus {
+  NEW
+  READ
+  ARCHIVED
+}
+
+model ContactMessage {
+  id         String          @id @default(cuid())
+  name       String
+  email      String
+  company    String          @default("")
+  body       String
+  locale     String
+  status     MessageStatus   @default(NEW)
+  createdAt  DateTime        @default(now())
+  deliveries EmailDelivery[]
+
+  @@index([status, createdAt])
+}
+
+enum DeliveryKind {
+  OWNER_NOTICE
+  VISITOR_CONFIRMATION
+}
+
+enum DeliveryStatus {
+  PENDING
+  SENT
+  FAILED
+}
+
+model EmailDelivery {
+  id        String         @id @default(cuid())
+  messageId String
+  message   ContactMessage @relation(fields: [messageId], references: [id], onDelete: Cascade)
+  kind      DeliveryKind
+  status    DeliveryStatus @default(PENDING)
+  attempts  Int            @default(0)
+  error     String         @default("")
+  sentAt    DateTime?
+  updatedAt DateTime       @updatedAt
+
+  @@unique([messageId, kind])
+}
+
+/// Counter per fixed time window. The key is a keyed hash, never a readable IP address.
+model RateLimit {
+  key       String   @id
+  count     Int      @default(1)
+  expiresAt DateTime
+
+  @@index([expiresAt])
+}
+
+// ---------- Admin login (tables defined by Better Auth) ----------
+
+model User {
+  id            String    @id
+  name          String
+  email         String    @unique
+  emailVerified Boolean   @default(false)
+  image         String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  sessions      Session[]
+  accounts      Account[]
+}
+
+model Session {
+  id        String   @id
+  token     String   @unique
+  expiresAt DateTime
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([userId])
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+}

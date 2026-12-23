@@ -1,0 +1,155 @@
+{
+  "nav": {
+    "label": "Main menu",
+    "projects": "Projects",
+    "about": "About",
+    "contact": "Contact",
+    "menu": "Menu",
+    "close": "Close",
+    "skip": "Skip to content",
+    "language": "Language",
+    "theme": "Switch between light and dark"
+  },
+  "home": {
+    "headline1": "I turn what people say",
+    "headline2": "into software that works.",
+    "seeProjects": "See projects",
+    "contact": "Get in touch",
+    "projectsTitle": "Selected projects",
+    "allProjects": "All projects",
+    "aboutTitle": "Listen, rephrase, build",
+    "aboutLink": "Read my story",
+    "skillsTitle": "What I work with",
+    "portraitAlt": "Surendra smiling with arms wide, the city of Nagoya behind"
+  },
+  "skills": {
+    "FRONTEND": "Front end",
+    "BACKEND": "Back end",
+    "DATA": "Databases",
+    "TOOL": "Tools",
+    "learning": "learning",
+    "note": "Choose an underlined technology to see the projects that use it."
+  },
+  "projects": {
+    "title": "Projects",
+    "lead": "What each one is for, how I approached it and what I learned.",
+    "filter": "Filter by technology",
+    "all": "All",
+    "count": "{count, plural, one {# project} other {# projects}}",
+    "readCase": "Read the case study",
+    "live": "Open the site",
+    "code": "View the code",
+    "codePrivate": "The code is private",
+    "problem": "The problem",
+    "approach": "What I did",
+    "learned": "What I learned",
+    "year": "Started",
+    "stack": "Built with",
+    "links": "Links",
+    "next": "Next project",
+    "newTab": "opens in a new tab"
+  },
+  "about": {
+    "title": "About",
+    "career": "Career",
+    "WORK": "Work",
+    "EDUCATION": "Education",
+    "CERTIFICATE": "Certificates",
+    "present": "present",
+    "since": "{year}",
+    "resume": "Résumé in Japanese (PDF)",
+    "skills": "Skills"
+  },
+  "contact": {
+    "title": "Contact",
+    "lead": "Write to me about a job, a freelance project or anything you saw here.",
+    "bandTitle": "Let’s work together",
+    "bandText": "Full-time roles and freelance projects are both welcome.",
+    "bandButton": "Go to the contact form",
+    "name": "Name",
+    "email": "Email",
+    "company": "Company",
+    "optional": "optional",
+    "body": "Message",
+    "privacy": "I use these details only to reply. See the <link>privacy page</link>.",
+    "send": "Send message",
+    "sending": "Sending…",
+    "successTitle": "Your message has arrived",
+    "successText": "I will read it and reply to {email}.",
+    "again": "Send another message",
+    "direct": "Contact me directly",
+    "phone": "Phone",
+    "phoneSample": "This is a sample number and does not take calls.",
+    "location": "Location",
+    "errors": {
+      "nameRequired": "Enter your name.",
+      "nameLong": "Keep your name under 80 characters.",
+      "nameInvalid": "Your name cannot contain a web address.",
+      "emailInvalid": "Check the format of your email address.",
+      "companyLong": "Keep the company name under 120 characters.",
+      "bodyShort": "Write at least 10 characters.",
+      "bodyLong": "Keep your message under 4,000 characters.",
+      "fix": "Check the fields marked below.",
+      "tooMany": "Too many messages were sent in a short time. Wait about an hour, then try again.",
+      "unavailable": "The form cannot send right now. Please email me directly instead."
+    }
+  },
+  "privacy": {
+    "title": "Privacy",
+    "updated": "Last updated: 23 December 2026",
+    "sections": {
+      "collect": {
+        "title": "What is stored",
+        "text": "The contact form stores your name, email address, company if you give one, message, site language and the time you sent it."
+      },
+      "use": {
+        "title": "What it is used for",
+        "text": "Only to reply to you and to send a confirmation email. It is never used for advertising or sold to anyone."
+      },
+      "spam": {
+        "title": "Preventing spam",
+        "text": "To stop repeated sending, your IP address and email address are turned into a code that cannot be reversed and kept for up to one day. The original IP address is not stored."
+      },
+      "services": {
+        "title": "Services involved",
+        "text": "Vercel hosts this site. A database service and an email service process the details you send. Visits are counted with Vercel Web Analytics, which does not track people with cookies."
+      },
+      "cookies": {
+        "title": "Cookies",
+        "text": "One cookie remembers the language you chose. Your light or dark setting stays in your browser."
+      },
+      "delete": {
+        "title": "Asking for deletion",
+        "text": "To see or delete the details stored about you, write to {email}."
+      }
+    }
+  },
+  "footer": {
+    "privacy": "Privacy",
+    "top": "Back to top"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "It may have moved, or the address may be wrong.",
+    "home": "Go to the home page"
+  },
+  "error": {
+    "title": "This page could not be shown",
+    "text": "Something went wrong for a moment. Wait a little, then try again.",
+    "retry": "Try again"
+  },
+  "meta": {
+    "home": "{name} | {title}",
+    "homeDescription": "Portfolio of {name}, a developer in Tokyo who builds usable web applications with React and TypeScript, drawing on years of customer service and interpreting.",
+    "projectsDescription": "Web applications built by {name}: the purpose, the approach and the lessons of each one.",
+    "aboutDescription": "The career, education, certificates and skills of {name}.",
+    "contactDescription": "Contact {name} about full-time roles or freelance projects.",
+    "ogAlt": "I turn what people say into software that works."
+  },
+  "email": {
+    "subject": "Your message has arrived | {owner}",
+    "greeting": "Hello {name},",
+    "body": "Thank you for writing. Your message has arrived, and I will reply to this address once I have read it.",
+    "ignore": "If you did not send a message, you can ignore this email."
+  }
+}
