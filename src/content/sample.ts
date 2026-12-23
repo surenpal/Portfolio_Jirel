@@ -25,7 +25,7 @@ export const sampleProfile: Profile = {
   phoneIsSample: true,
   githubUrl: "https://github.com/surenpal",
   linkedinUrl: "https://www.linkedin.com/in/surendra-jirel-592b8a397/",
-  showResume: false,
+  showResume: true,
 };
 
 export const sampleProjects: Project[] = [

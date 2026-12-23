@@ -72,7 +72,7 @@ Emails in the tests go to a small mail server that the tests start themselves. N
 Use the admin area. Three things are files instead:
 
 - `public/images/profile.webp`: the photo
-- `public/resume.pdf`: the résumé. There is none at the moment. Add the file, then tick "Offer the résumé PDF" under **Profile** in the admin area
+- `public/resume.pdf`: the résumé that visitors download on the profile page. This copy names the industry instead of the employers. To hide the button, untick "Offer the résumé PDF" under **Profile** in the admin area
 - `messages/ja.json` and `messages/en.json`: headlines, buttons and other fixed texts
 
 The share images `public/images/og-ja.png` and `og-en.png` contain the headline and the job title. Replace them if either changes.

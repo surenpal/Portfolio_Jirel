@@ -76,6 +76,17 @@ test.describe("signed in", () => {
     await expect(page.getByRole("link", { name: "+81 3-0000-0000" })).toHaveAttribute("href", "tel:+81300000000");
   });
 
+  test("the résumé button can be hidden", async ({ page }) => {
+    await page.goto("/ja/about");
+    await expect(page.locator("a[href='/resume.pdf']")).toBeVisible();
+    await page.goto("/admin/profile");
+    await page.getByLabel(/^Offer the résumé PDF/).uncheck();
+    await page.getByRole("button", { name: "Save" }).click();
+    await expect(page.getByRole("status")).toContainText("Saved");
+    await page.goto("/ja/about");
+    await expect(page.locator("a[href='/resume.pdf']")).toHaveCount(0);
+  });
+
   test("a project goes from draft, with a picture, to published, to deleted", async ({ page, request }) => {
     await page.goto("/admin/projects/new");
     await page.getByLabel("Title (Japanese)").fill("新しい作品");
@@ -131,6 +142,7 @@ test.describe("signed in", () => {
     const addSkill = page.locator("section", { hasText: "Add a skill" });
     await addSkill.getByLabel("Name").fill("Docker");
     await addSkill.getByRole("button", { name: "Add" }).click();
+    await expect(page.getByRole("listitem").filter({ hasText: "Docker" })).toBeVisible();
     await page.goto("/en/about");
     await expect(page.getByText("Docker")).toBeVisible();
     await page.goto("/admin/skills");
