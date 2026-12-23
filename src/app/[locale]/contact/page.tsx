@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { ContactForm } from "@/components/contact-form";
 import { ExternalLink } from "@/components/external-link";
-import { PageTitle } from "@/components/page-title";
 import { getProfile } from "@/lib/content";
 import { pageMetadata } from "@/lib/metadata";
 import { pageLocale } from "@/lib/page";
@@ -27,13 +26,16 @@ export default async function ContactPage({ params }: Props) {
   const [t, profile] = await Promise.all([getTranslations("contact"), getProfile()]);
   const showPhone = profile.showPhone && profile.phone !== "";
   return (
-    <>
-      <PageTitle title={t("title")} lead={t("lead")} />
-      <div className="shell grid gap-16 pb-24 md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] md:gap-20">
-        <section aria-label={t("title")} className="relative">
+    <div data-hero className="tone-coral">
+      <div className="shell grid gap-x-16 gap-y-10 pt-10 pb-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:pt-14 lg:pb-28">
+        <div>
+          <h1 className="text-title">{t("title")}</h1>
+          <p className="mt-4 text-lg text-muted">{t("lead")}</p>
+        </div>
+        <section aria-label={t("title")} className="tone-paper relative rounded-[2rem] p-6 sm:p-10 lg:row-span-2">
           <ContactForm />
         </section>
-        <section>
+        <section className="self-start">
           <h2 className="text-2xl">{t("direct")}</h2>
           <dl className="mt-5 border-b border-line">
             {profile.showEmail && (
@@ -82,6 +84,6 @@ export default async function ContactPage({ params }: Props) {
           </div>
         </section>
       </div>
-    </>
+    </div>
   );
 }

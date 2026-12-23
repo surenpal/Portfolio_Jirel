@@ -27,8 +27,8 @@ export default async function ProjectsPage({ params }: Props) {
   const [t, projects] = await Promise.all([getTranslations("projects"), getProjects()]);
   return (
     <>
-      <PageTitle title={t("title")} lead={t("lead")} />
-      <section className="shell pb-20 md:pb-28">
+      <PageTitle title={t("title")} lead={t("lead")} tone="yellow" />
+      <section className="shell py-12 md:py-16">
         <ProjectBrowser
           projects={projects.map((project) => ({
             slug: project.slug,

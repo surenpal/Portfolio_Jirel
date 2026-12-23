@@ -16,8 +16,8 @@ export const generateStaticParams = () => routing.locales.map((locale) => ({ loc
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f6f8f9" },
-    { media: "(prefers-color-scheme: dark)", color: "#0f1615" },
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0d0f26" },
   ],
 };
 
@@ -28,7 +28,7 @@ export default async function SiteLayout({ children, params }: { children: React
 
   const [t, profile, messages] = await Promise.all([getTranslations("nav"), getProfile(), getMessages()]);
   // Only the texts that interactive components use travel to the browser.
-  const { nav, projects, contact, error } = messages;
+  const { nav, projects, contact, error, demo } = messages;
 
   return (
     <html lang={locale} className={fontVariables} suppressHydrationWarning>
@@ -39,9 +39,9 @@ export default async function SiteLayout({ children, params }: { children: React
         <a href="#content" className="sr-only z-10 bg-surface p-3 focus:not-sr-only focus:absolute">
           {t("skip")}
         </a>
-        <NextIntlClientProvider messages={{ nav, projects, contact, error }}>
+        <NextIntlClientProvider messages={{ nav, projects, contact, error, demo }}>
           <SiteHeader name={profile.name[locale]} />
-          <main id="content" tabIndex={-1} className="outline-none">
+          <main id="content" tabIndex={-1} className="flex grow flex-col outline-none">
             {children}
           </main>
           <SiteFooter profile={profile} locale={locale} />

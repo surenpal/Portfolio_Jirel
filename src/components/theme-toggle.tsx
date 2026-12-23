@@ -10,7 +10,7 @@ export function ThemeToggle({ label }: { label: string }) {
     localStorage.setItem("theme", next);
   }
   return (
-    <button type="button" onClick={toggle} aria-label={label} title={label} className="grid size-11 cursor-pointer place-items-center rounded-full hover:text-accent">
+    <button type="button" onClick={toggle} aria-label={label} title={label} className="grid size-11 cursor-pointer place-items-center rounded-full hover:bg-ink hover:text-bg">
       <ThemeIcon />
     </button>
   );

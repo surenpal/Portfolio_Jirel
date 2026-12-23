@@ -46,13 +46,13 @@ export function LanguageSwitch() {
     <div role="group" aria-label={t("language")} className="flex items-center text-sm">
       {routing.locales.map((item, index) => (
         <span key={item} className="flex items-center">
-          {index > 0 && <span aria-hidden className="h-4 w-px bg-line" />}
+          {index > 0 && <span aria-hidden className="h-4 w-px bg-control" />}
           <button
             type="button"
             lang={item}
             aria-pressed={item === locale}
             onClick={() => item !== locale && choose(item)}
-            className={`min-h-11 px-2.5 ${item === locale ? "font-bold text-ink" : "cursor-pointer text-muted hover:text-accent"}`}
+            className={`min-h-11 px-2.5 ${item === locale ? "font-bold text-ink" : "cursor-pointer text-muted underline-offset-4 hover:text-ink hover:underline"}`}
           >
             {names[item]}
           </button>

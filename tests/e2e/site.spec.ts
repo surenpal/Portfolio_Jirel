@@ -46,6 +46,9 @@ for (const locale of ["ja", "en"]) {
         await image.scrollIntoViewIfNeeded();
         await expect.poll(() => image.evaluate((element: HTMLImageElement) => element.naturalWidth)).toBeGreaterThan(0);
       }
+      // Bringing a picture into view must not shift the contents of the panel that crops it.
+      const shifted = await page.evaluate(() => [...document.querySelectorAll("main *")].filter((element) => element.scrollTop > 0).map((element) => element.className));
+      expect(shifted).toEqual([]);
       expect(errors).toEqual([]);
     });
   }
@@ -117,6 +120,25 @@ test("projects can be filtered, and the filter is in the address", async ({ page
   await expect(page.getByRole("status")).toHaveText("2件");
   await page.getByRole("button", { name: "すべて" }).click();
   await expect(page.getByRole("status")).toHaveText("7件");
+});
+
+test("the opening examples can be tried, changed and paused", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto("/en");
+  const demo = page.getByRole("group", { name: "Words turning into screens" });
+  await demo.getByRole("button", { name: "Show example 2" }).click();
+  await expect(demo.getByRole("button", { name: "Change examples automatically" })).toBeVisible();
+  await demo.getByRole("button", { name: "Add one Face lotion" }).click();
+  await expect(demo.getByText("¥6,000")).toBeVisible();
+
+  for (const button of await demo.getByRole("button", { name: /^Show example/ }).all()) {
+    await button.click();
+    const wide = await demo.locator(".scene[data-active=true] .screen").evaluate((screen) => screen.scrollWidth - screen.clientWidth);
+    expect(wide).toBeLessThanOrEqual(0);
+  }
+
+  await demo.getByRole("link", { name: "See SkyCast" }).click();
+  await expect(page).toHaveURL(/\/en\/projects\/skycast$/);
 });
 
 test("the phone menu opens, moves and closes with the keyboard", async ({ page }) => {

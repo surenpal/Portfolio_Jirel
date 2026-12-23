@@ -35,19 +35,20 @@ export function SiteHeader({ name }: { name: string }) {
   }
 
   return (
-    <header className="shell flex h-18 items-center justify-between gap-4 md:h-22">
-      <Link href="/" className="flex min-h-11 items-center font-bold whitespace-nowrap hover:text-accent">
+    <header>
+      <div className="shell flex h-18 items-center justify-between gap-4 md:h-22">
+      <Link href="/" className="flex min-h-11 items-center text-lg font-black whitespace-nowrap">
         {name}
       </Link>
 
       <nav aria-label={t("label")} className="ml-auto hidden md:block">
-        <ul className="flex gap-7">
+        <ul className="flex gap-1">
           {items.map((item) => (
             <li key={item.key}>
               <Link
                 href={item.href}
                 aria-current={isCurrent(item.href) ? "page" : undefined}
-                className="flex min-h-11 items-center decoration-accent decoration-2 underline-offset-8 hover:text-accent aria-[current=page]:underline"
+                className="flex min-h-11 items-center rounded-full px-3 font-bold whitespace-nowrap lg:px-4 hover:bg-ink hover:text-bg aria-[current=page]:bg-ink aria-[current=page]:text-bg"
               >
                 {t(item.key)}
               </Link>
@@ -72,6 +73,8 @@ export function SiteHeader({ name }: { name: string }) {
         <MenuIcon open={false} />
       </button>
 
+      </div>
+
       <dialog
         ref={dialog}
         aria-label={t("menu")}
@@ -94,7 +97,7 @@ export function SiteHeader({ name }: { name: string }) {
                     href={item.href}
                     onClick={close}
                     aria-current={isCurrent(item.href) ? "page" : undefined}
-                    className="block py-4 font-display text-3xl aria-[current=page]:text-accent"
+                    className="flex min-h-20 items-center text-4xl font-black aria-[current=page]:underline aria-[current=page]:decoration-4 aria-[current=page]:underline-offset-8"
                   >
                     {t(item.key)}
                   </Link>

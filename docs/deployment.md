@@ -4,7 +4,7 @@ The site runs on Vercel with a PostgreSQL database from Neon. Both have free pla
 
 ## First launch
 
-1. **Database.** In the Vercel project, open **Storage**, add **Neon** and connect it to **Production** and **Preview**, with preview branching off and Neon's own Auth off. Choose Singapore, the closest region to Japan. Vercel then sets `DATABASE_URL` itself.
+1. **Database.** In the Vercel project, open **Storage**, add **Neon** and connect it to **Production** and **Preview**, with preview branching off and Neon's own Auth off. Leave **Connection Name** empty: Vercel would put it in front of `DATABASE_URL`, and the site would not find the address. Choose Singapore, the closest region to Japan. Vercel then sets `DATABASE_URL` itself.
 2. **Tables and content.** Nothing to run. Every Vercel build creates missing tables, and fills in the starting content if the database is empty. It never changes existing content.
 3. **Settings.** In the Vercel project, add every name from [setup.md](setup.md) except the two database addresses. Set `SITE_URL` to the live address for Production only.
 4. **Admin login.** Create the GitHub OAuth app, as described in [setup.md](setup.md). It has one callback address, so point it at the preview to test, then at the live address, or create one app for each.
@@ -47,4 +47,4 @@ After the launch, disconnect the database from the Preview environment. Otherwis
 | "Only the site owner's GitHub account has access" | `ADMIN_GITHUB_ID` belongs to another account |
 | The form says it cannot send | `DATABASE_URL` or `BETTER_AUTH_SECRET` is missing, or the database is down |
 | Messages arrive in the admin area but not by email | Open the message to read the reason, fix the email settings, redeploy and choose "Send the unsent emails again" |
-| The site shows sample content | `DATABASE_URL` is empty in that environment |
+| The site shows sample content | `DATABASE_URL` is empty in that environment. The build log says so, and `/admin/login` on a preview shows the database status |

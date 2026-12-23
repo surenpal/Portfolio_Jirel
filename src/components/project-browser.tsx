@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { useSyncExternalStore } from "react";
 import { Link } from "@/i18n/navigation";
+import { projectTone, tones } from "@/lib/tone";
 import { ExternalLink } from "./external-link";
 import { ArrowIcon } from "./icons";
 
@@ -56,67 +57,74 @@ export function ProjectBrowser({ projects }: { projects: ProjectListItem[] }) {
             type="button"
             aria-pressed={technology === selected}
             onClick={() => setFilter(technology)}
-            className="min-h-11 cursor-pointer rounded-[4px] border border-control px-4 text-sm hover:border-ink aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:font-bold aria-pressed:text-on-accent"
+            className="min-h-11 cursor-pointer rounded-full bg-surface px-5 text-base font-bold hover:bg-line aria-pressed:bg-accent aria-pressed:text-on-accent"
           >
             {technology || t("all")}
           </button>
         ))}
       </div>
-      <p role="status" className="mt-5 text-sm text-muted">
+      <p role="status" className="mt-6 text-muted">
         {t("count", { count: visible.length })}
       </p>
-      <ul className="mt-5 border-b border-line">
+      <ul className="mt-6 grid gap-x-8 gap-y-14 md:grid-cols-2 md:gap-y-20">
         {visible.map((project) => (
-          <li key={project.slug} className="grid gap-x-10 gap-y-5 border-t border-line py-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] md:py-10">
-            {project.image ? (
-              <Image
-                src={project.image.src}
-                width={project.image.width}
-                height={project.image.height}
-                alt=""
-                sizes="(min-width: 48rem) 34vw, 94vw"
-                className="aspect-[3/2] w-full rounded-[4px] border border-line bg-surface object-cover object-top"
-              />
-            ) : (
-              <div aria-hidden className="hidden md:block" />
-            )}
-            <div className="flex flex-col">
-              <h2 className="text-section">
-                {project.hasPage ? (
-                  <Link href={`/projects/${project.slug}`} className="hover:text-accent">
-                    {project.title}
-                  </Link>
-                ) : (
-                  project.title
-                )}
-              </h2>
-              <p className="mt-3 max-w-[40rem]">{project.summary}</p>
-              <p className="mt-3 text-sm text-muted">{project.technologies.join(" / ")}</p>
-              <div className="mt-3 flex flex-wrap gap-x-7 md:mt-auto">
-                {project.hasPage && (
-                  <Link href={`/projects/${project.slug}`} className="link inline-flex min-h-11 items-center gap-2 font-bold">
-                    {t("readCase")}
-                    <span className="sr-only">: {project.title}</span>
-                    <ArrowIcon />
-                  </Link>
-                )}
-                {project.liveUrl && (
-                  <ExternalLink href={project.liveUrl} className="link min-h-11">
-                    {t("live")}
-                    <span className="sr-only">: {project.title}</span>
-                  </ExternalLink>
-                )}
-                {project.repoUrl && (
-                  <ExternalLink href={project.repoUrl} className="link min-h-11">
-                    {t("code")}
-                    <span className="sr-only">: {project.title}</span>
-                  </ExternalLink>
-                )}
-              </div>
+          <li key={project.slug} className="group relative flex flex-col">
+            <Cover project={project} />
+            <h2 className="mt-6 text-section">{project.title}</h2>
+            <p className="mt-2">{project.summary}</p>
+            <p className="mt-2 text-sm text-muted">{project.technologies.join(" / ")}</p>
+            <div className="mt-2 flex flex-wrap gap-x-7">
+              {project.hasPage && (
+                <Link href={`/projects/${project.slug}`} className="link inline-flex min-h-11 items-center gap-2 font-bold">
+                  {t("readCase")}
+                  <span className="sr-only">: {project.title}</span>
+                  <ArrowIcon />
+                </Link>
+              )}
+              {project.liveUrl && (
+                <ExternalLink href={project.liveUrl} className="link min-h-11">
+                  {t("live")}
+                  <span className="sr-only">: {project.title}</span>
+                </ExternalLink>
+              )}
+              {project.repoUrl && (
+                <ExternalLink href={project.repoUrl} className="link min-h-11">
+                  {t("code")}
+                  <span className="sr-only">: {project.title}</span>
+                </ExternalLink>
+              )}
             </div>
           </li>
         ))}
       </ul>
     </>
+  );
+}
+
+/** The picture on the project's colour. A tall screen stands in the middle, a wide one runs off the edge. */
+function Cover({ project }: { project: ProjectListItem }) {
+  const { image, title, slug, hasPage } = project;
+  const tall = image && image.height > image.width;
+  const field = `flex aspect-[4/3] min-h-0 justify-center overflow-clip rounded-[2rem] ${tones[projectTone(slug)]}`;
+  const picture = image ? (
+    <Image
+      src={image.src}
+      width={image.width}
+      height={image.height}
+      alt=""
+      sizes="(min-width: 48rem) 42vw, 90vw"
+      className={`mt-[9%] transition-transform duration-500 ease-out group-hover:-translate-y-2 ${tall ? "h-auto w-[52%] self-start rounded-2xl" : "ml-[9%] h-full w-[91%] rounded-tl-2xl object-cover object-left-top"}`}
+    />
+  ) : (
+    <span className="self-center px-8 text-center text-title font-black">{title}</span>
+  );
+  return hasPage ? (
+    <Link href={`/projects/${slug}`} tabIndex={-1} aria-hidden className={field}>
+      {picture}
+    </Link>
+  ) : (
+    <div aria-hidden className={field}>
+      {picture}
+    </div>
   );
 }

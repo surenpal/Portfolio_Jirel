@@ -1,36 +1,125 @@
 @import "tailwindcss";
 
-/* Theme colours. The dark set is tuned on its own, not inverted. */
+/*
+ * Colours. A page is white (or night) with full fields of colour on top.
+ * A tone-* class redefines the same variables for everything inside it,
+ * so buttons, links and lines always fit the field they stand on.
+ */
+:root,
+.tone-paper {
+  --bg: #ffffff;
+  --surface: #f2f3fb;
+  --ink: #10122e;
+  --muted: #4a4e70;
+  --line: #d9dcec;
+  --control: #777c9f;
+  --accent: #2b37e3;
+  --accent-hover: #1c26ab;
+  --on-accent: #ffffff;
+  --danger: #b3201a;
+}
+
+:root[data-theme="dark"],
+:root[data-theme="dark"] .tone-paper {
+  --bg: #0d0f26;
+  --surface: #181b3b;
+  --ink: #eff0ff;
+  --muted: #b5b9dc;
+  --line: #2d3159;
+  --control: #7f85b8;
+  --accent: #aab3ff;
+  --accent-hover: #c9cfff;
+  --on-accent: #0d0f26;
+  --danger: #ff9e92;
+}
+
 :root {
   color-scheme: light;
-  --bg: #f6f8f9;
-  --surface: #ffffff;
-  --ink: #12181a;
-  --muted: #4d5a5f;
-  --line: #d5dde0;
-  --control: #7b898e;
-  --accent: #0e5a48;
-  --accent-hover: #0a4537;
-  --on-accent: #ffffff;
-  --danger: #a3261b;
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #0f1615;
-  --surface: #17201f;
-  --ink: #e8efed;
-  --muted: #a3b1ad;
-  --line: #2a3634;
-  --control: #6d7d79;
-  --accent: #74cbb1;
-  --accent-hover: #93dcc6;
-  --on-accent: #0b1a16;
-  --danger: #ff9e92;
+}
+
+/* The page header takes the colour of the page's first field. */
+.tone-blue,
+body:has(main .tone-blue[data-hero]) > header {
+  --bg: #2b37e3;
+  --surface: #1f2abf;
+  --ink: #ffffff;
+  --muted: #e2e5ff;
+  --line: rgb(255 255 255 / 0.28);
+  --control: #b9c0ff;
+  --accent: #ffd02f;
+  --accent-hover: #ffe07d;
+  --on-accent: #10122e;
+}
+
+.tone-night {
+  --bg: #10122e;
+  --surface: #1d2048;
+  --ink: #ffffff;
+  --muted: #c3c7e6;
+  --line: rgb(255 255 255 / 0.2);
+  --control: #8f95c4;
+  --accent: #ffd02f;
+  --accent-hover: #ffe07d;
+  --on-accent: #10122e;
+}
+
+.tone-yellow,
+.tone-pink,
+.tone-sky,
+.tone-coral,
+body:has(main :is(.tone-yellow, .tone-pink, .tone-sky, .tone-coral)[data-hero]) > header {
+  --ink: #10122e;
+  --muted: #2f3252;
+  --line: rgb(16 18 46 / 0.2);
+  --control: rgb(16 18 46 / 0.6);
+  --accent: #10122e;
+  --accent-hover: #2b2f5e;
+  --on-accent: #ffffff;
+  --danger: #8c120d;
+}
+
+.tone-yellow,
+body:has(main .tone-yellow[data-hero]) > header {
+  --bg: #ffd02f;
+  --surface: #ffdf73;
+}
+
+.tone-pink,
+body:has(main .tone-pink[data-hero]) > header {
+  --bg: #ffc4d6;
+  --surface: #ffdbe6;
+}
+
+.tone-sky,
+body:has(main .tone-sky[data-hero]) > header {
+  --bg: #a6dcff;
+  --surface: #c9eaff;
+}
+
+.tone-coral,
+body:has(main .tone-coral[data-hero]) > header {
+  --bg: #ff8163;
+  --surface: #ff9d85;
+}
+
+@layer components {
+  [class*="tone-"],
+  body > header {
+    background-color: var(--bg);
+    color: var(--ink);
+  }
 }
 
 @theme inline {
   --color-*: initial;
+  --color-white: #ffffff;
+  --color-night: #10122e;
+  --color-blue: #2b37e3;
+  --color-coral: #ff8163;
   --color-bg: var(--bg);
   --color-surface: var(--surface);
   --color-ink: var(--ink);
@@ -41,8 +130,7 @@
   --color-accent-hover: var(--accent-hover);
   --color-on-accent: var(--on-accent);
   --color-danger: var(--danger);
-  --font-sans: var(--font-body), "Hiragino Sans", "Yu Gothic", sans-serif;
-  --font-display: var(--font-mincho), "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --font-sans: var(--font-latin), var(--font-japanese), "Hiragino Sans", "Yu Gothic", sans-serif;
 }
 
 @layer base {
@@ -55,34 +143,32 @@
     background: var(--bg);
     color: var(--ink);
     font-family: var(--font-sans);
-    font-size: 1rem;
-    line-height: 1.7;
+    font-size: 1.0625rem;
+    line-height: 1.65;
   }
 
   /* Japanese needs more leading, and lines that break between phrases. */
   :lang(ja) body {
     line-height: 1.95;
     line-break: strict;
+    overflow-wrap: anywhere;
     word-break: auto-phrase;
-  }
-
-  :lang(en) {
-    --font-display: var(--font-serif-latin), Georgia, serif;
   }
 
   h1,
   h2,
   h3 {
-    font-family: var(--font-display);
-    font-weight: 700;
-    line-height: 1.3;
+    font-weight: 900;
+    line-height: 1.35;
     text-wrap: balance;
+    font-feature-settings: "palt";
+    letter-spacing: 0.02em;
   }
 
   :lang(en) :is(h1, h2, h3) {
-    font-weight: 500;
-    letter-spacing: -0.015em;
-    line-height: 1.12;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
   }
 
   p {
@@ -108,15 +194,18 @@
 }
 
 @utility text-hero {
-  font-size: clamp(2.1rem, 6vw, 4.75rem);
+  font-size: clamp(2rem, 9vw, 3.25rem);
+  @media (width >= 64rem) {
+    font-size: clamp(2.2rem, 3.6vw, 3.25rem);
+  }
 }
 
 @utility text-title {
-  font-size: clamp(1.9rem, 4vw, 3.1rem);
+  font-size: clamp(1.8rem, 5vw, 3.1rem);
 }
 
 @utility text-section {
-  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+  font-size: clamp(1.6rem, 2.7vw, 2.25rem);
 }
 
 @utility link {
@@ -131,19 +220,29 @@
 
 @utility button {
   display: inline-flex;
-  min-height: 3rem;
+  min-height: 3.25rem;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  border: 1px solid var(--accent);
-  border-radius: 4px;
+  gap: 0.6rem;
+  border: 2px solid var(--accent);
+  border-radius: 999px;
   background: var(--accent);
-  padding: 0.5rem 1.5rem;
+  padding: 0.5rem 1.6rem;
   color: var(--on-accent);
   font-weight: 700;
-  transition: background-color 150ms;
+  transition:
+    background-color 150ms,
+    border-color 150ms,
+    color 150ms;
+  & svg {
+    transition: translate 200ms;
+  }
   &:hover {
+    border-color: var(--accent-hover);
     background: var(--accent-hover);
+  }
+  &:hover svg {
+    translate: 0.2rem 0;
   }
   &:disabled {
     cursor: progress;
@@ -157,17 +256,18 @@
   color: var(--ink);
   &:hover {
     border-color: var(--ink);
-    background: transparent;
+    background: var(--ink);
+    color: var(--bg);
   }
 }
 
 @utility field {
   width: 100%;
-  min-height: 3rem;
-  border: 1px solid var(--control);
-  border-radius: 4px;
-  background: var(--surface);
-  padding: 0.6rem 0.85rem;
+  min-height: 3.25rem;
+  border: 2px solid var(--control);
+  border-radius: 0.875rem;
+  background: var(--bg);
+  padding: 0.65rem 1rem;
   color: var(--ink);
   &[aria-invalid="true"] {
     border-color: var(--danger);
@@ -210,6 +310,64 @@
   from {
     translate: 0 80%;
     opacity: 0;
+  }
+}
+
+/* The conversation in the hero: a sentence arrives, then the screen it asks for. */
+/* Closes the hairline that browsers draw between two blocks at fractional zoom. */
+[data-hero] {
+  margin-top: -1px;
+}
+
+.scene {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  opacity: 0;
+}
+
+.scene[data-active="true"] {
+  visibility: visible;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scene[data-active="true"] .bubble {
+    animation: pop 480ms cubic-bezier(0.3, 1.5, 0.5, 1) both;
+    transform-origin: 2.5rem 100%;
+  }
+
+  .scene[data-active="true"] .screen {
+    animation: arrive 620ms 380ms cubic-bezier(0.2, 1.2, 0.3, 1) both;
+  }
+
+  /* Pictures and panels glide in with the scroll. Text is readable all the time. */
+  @supports (animation-timeline: view()) {
+    .glide {
+      animation: glide linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    scale: 0.7;
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    translate: 0 3rem;
+    rotate: 3deg;
+  }
+}
+
+@keyframes glide {
+  from {
+    translate: 0 4rem;
   }
 }
 

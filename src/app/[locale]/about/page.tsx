@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import Image from "next/image";
 import { ContactBand } from "@/components/contact-band";
-import { PageTitle } from "@/components/page-title";
 import { SkillList } from "@/components/skill-list";
 import { type CareerEntry, careerKinds } from "@/content/types";
 import { getCareer, getProfile, getProjects, getTechnologies } from "@/lib/content";
@@ -44,65 +43,66 @@ export default async function AboutPage({ params }: Props) {
 
   return (
     <>
-      <PageTitle title={t("title")} />
-      <section className="shell grid gap-10 pb-20 md:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] md:gap-16 md:pb-28">
-        <Image
-          src="/images/profile.webp"
-          width={1100}
-          height={1467}
-          alt={home("portraitAlt")}
-          preload
-          sizes="(min-width: 48rem) 28vw, 94vw"
-          className="aspect-[4/5] w-full rounded-[4px] object-cover object-bottom"
-        />
-        <div className="max-w-[42rem]">
-          <p className="font-bold">{profile.name[locale]}</p>
-          <p className="text-muted">
-            {profile.title[locale]}
-            {locale === "ja" ? "、" : ", "}
-            {profile.location[locale]}
-          </p>
-          {paragraphs(profile.bio[locale]).map((paragraph) => (
-            <p key={paragraph} className="mt-6 text-lg">
-              {paragraph}
+      <section data-hero className="tone-pink">
+        <div className="shell grid gap-10 pt-10 pb-16 md:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] md:gap-16 md:pt-14 md:pb-24">
+          <div>
+            <h1 className="text-title">{t("title")}</h1>
+            <p className="mt-6 text-xl font-bold">{profile.name[locale]}</p>
+            <p className="text-muted">
+              {profile.title[locale]}
+              {locale === "ja" ? "、" : ", "}
+              {profile.location[locale]}
             </p>
-          ))}
-          {profile.showResume && (
-            <a href="/resume.pdf" target="_blank" rel="noopener" className="button button-quiet mt-8">
-              {t("resume")}
-            </a>
-          )}
-        </div>
-      </section>
-
-      <section className="bg-surface">
-        <div className="shell py-20 md:py-28">
-          <h2 className="mb-10 text-section">{t("career")}</h2>
-          {careerKinds.map((kind) => {
-            const entries = career.filter((entry) => entry.kind === kind);
-            if (entries.length === 0) return null;
-            return (
-              <section key={kind} className="mb-12 last:mb-0">
-                <h3 className="mb-3 text-xl">{t(kind)}</h3>
-                <ol className="border-b border-line">
-                  {entries.map((entry) => (
-                    <li key={`${entry.start}${entry.title.en}`} className="grid gap-x-8 gap-y-1 border-t border-line py-5 md:grid-cols-[15rem_1fr]">
-                      {entry.start && <p className="text-muted tabular-nums">{period(entry)}</p>}
-                      <div className={`max-w-[44rem] ${entry.start ? "" : "md:col-span-2"}`}>
-                        <p className="font-bold">{entry.title[locale]}</p>
-                        {entry.description[locale] && <p className="mt-1">{entry.description[locale]}</p>}
-                      </div>
-                    </li>
-                  ))}
-                </ol>
-              </section>
-            );
-          })}
+            {paragraphs(profile.bio[locale]).map((paragraph) => (
+              <p key={paragraph} className="mt-6 md:text-lg">
+                {paragraph}
+              </p>
+            ))}
+            {profile.showResume && (
+              <a href="/resume.pdf" target="_blank" rel="noopener" className="button mt-8">
+                {t("resume")}
+              </a>
+            )}
+          </div>
+          <Image
+            src="/images/profile.webp"
+            width={1100}
+            height={1467}
+            alt={home("portraitAlt")}
+            preload
+            sizes="(min-width: 48rem) 32vw, 90vw"
+            className="order-first aspect-square w-full rounded-[2rem] object-cover object-[50%_62%] md:order-last md:aspect-[3/4] md:object-bottom"
+          />
         </div>
       </section>
 
       <section className="shell py-20 md:py-28">
-        <h2 className="mb-10 text-section">{t("skills")}</h2>
+        <h2 className="mb-10 text-title md:mb-14">{t("career")}</h2>
+        {careerKinds.map((kind) => {
+          const entries = career.filter((entry) => entry.kind === kind);
+          if (entries.length === 0) return null;
+          return (
+            <section key={kind} className="mb-14 grid gap-x-16 gap-y-6 last:mb-0 md:grid-cols-[12rem_minmax(0,1fr)]">
+              <h3 className="text-section">{t(kind)}</h3>
+              {/* A line with one stop for each entry. A filled stop is where Surendra is now. */}
+              <ol>
+                {entries.map((entry) => (
+                  <li key={`${entry.start}${entry.title.en}`} className="group relative pb-10 pl-10 last:pb-0">
+                    <span aria-hidden className="absolute top-3 bottom-0 left-[0.5625rem] w-1.5 translate-y-1 bg-accent group-last:hidden" />
+                    <span aria-hidden className={`absolute top-1.5 left-0 size-6 rounded-full border-6 border-accent ${entry.current ? "bg-accent" : "bg-bg"}`} />
+                    {entry.start && <p className="font-bold text-accent tabular-nums">{period(entry)}</p>}
+                    <p className="text-lg font-bold sm:text-xl">{entry.title[locale]}</p>
+                    {entry.description[locale] && <p className="mt-1.5 max-w-[42rem] text-muted">{entry.description[locale]}</p>}
+                  </li>
+                ))}
+              </ol>
+            </section>
+          );
+        })}
+      </section>
+
+      <section className="shell pb-20 md:pb-28">
+        <h2 className="mb-8 text-title md:mb-12">{t("skills")}</h2>
         <SkillList technologies={technologies} projects={projects} />
       </section>
       <ContactBand />

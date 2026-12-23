@@ -40,8 +40,8 @@ function FormRound({ onAgain }: { onAgain: () => void }) {
 
   if (state.status === "success") {
     return (
-      <div ref={result} tabIndex={-1} role="status" className="border-t-2 border-accent pt-6 outline-none">
-        <h2 className="text-2xl">{t("successTitle")}</h2>
+      <div ref={result} tabIndex={-1} role="status" className="py-4 outline-none">
+        <h2 className="text-section">{t("successTitle")}</h2>
         <p className="mt-3">{t("successText", { email: state.email })}</p>
         <button type="button" onClick={onAgain} className="link mt-4 min-h-11 cursor-pointer">
           {t("again")}
@@ -62,7 +62,7 @@ function FormRound({ onAgain }: { onAgain: () => void }) {
       className="grid gap-6"
     >
       {failed && (
-        <div ref={result} tabIndex={-1} role="alert" className="border-l-4 border-danger py-1 pl-4 text-danger outline-none">
+        <div ref={result} tabIndex={-1} role="alert" className="rounded-2xl border-2 border-danger px-5 py-3 font-bold text-danger outline-none">
           {t(`errors.${failed.reason}`)}
         </div>
       )}
