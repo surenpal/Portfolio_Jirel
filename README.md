@@ -17,7 +17,7 @@ Next.js 16, React 19, TypeScript, Tailwind CSS 4, next-intl, PostgreSQL, Prisma 
 
 ## Start it on your machine
 
-You need Node.js 22.12 or newer, and Docker for the database.
+You need Node.js 24, and Docker for the database.
 
 ```sh
 npm install

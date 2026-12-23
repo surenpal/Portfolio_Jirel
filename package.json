@@ -4,12 +4,12 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22.12"
+    "node": "24.x"
   },
   "scripts": {
     "dev": "next dev",
     "build": "prisma generate && next build",
-    "build:vercel": "prisma generate && if [ -n \"$DATABASE_URL\" ]; then npm run db:deploy && npm run db:seed || exit 1; fi; npm run build",
+    "build:vercel": "prisma generate && if [ -n \"$DATABASE_URL\" ]; then npm run db:deploy && npm run db:seed || exit 1; else echo 'DATABASE_URL is empty: building with the sample content, without a database'; fi; npm run build",
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "prisma generate && next typegen && tsc --noEmit",
