@@ -4,11 +4,11 @@ The site runs on Vercel with a PostgreSQL database from Neon. Both have free pla
 
 ## First launch
 
-1. **Database.** In the Vercel project, open **Storage**, add **Neon** and connect it to **Production** and **Preview**, with preview branching off and Neon's own Auth off. Choose the region closest to your visitors. Vercel then sets `DATABASE_URL` itself.
+1. **Database.** In the Vercel project, open **Storage**, add **Neon** and connect it to **Production** and **Preview**, with preview branching off and Neon's own Auth off. Choose Singapore, the closest region to Japan. Vercel then sets `DATABASE_URL` itself.
 2. **Tables and content.** Nothing to run. Every Vercel build creates missing tables, and fills in the starting content if the database is empty. It never changes existing content.
 3. **Settings.** In the Vercel project, add every name from [setup.md](setup.md) except the two database addresses. Set `SITE_URL` to the live address for Production only.
 4. **Admin login.** Create the GitHub OAuth app, as described in [setup.md](setup.md). It has one callback address, so point it at the preview to test, then at the live address, or create one app for each.
-5. **Function region.** Under **Settings > Functions**, choose the region closest to the database.
+5. **Function region.** `vercel.json` runs the functions in Singapore (`sin1`), next to the database. Change it if the database is elsewhere.
 6. **Deploy.** Merge into `main`. Vercel builds and publishes it.
 7. **Statistics.** Turn on **Analytics** in the Vercel project.
 
