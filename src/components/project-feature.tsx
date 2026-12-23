@@ -12,7 +12,7 @@ export function ProjectFeature({ project, locale, lead = false }: { project: Pro
   const image = project.images[0];
   const phone = lead ? project.images.find((item) => item.height > item.width) : undefined;
   return (
-    <article className={`group relative flex flex-col overflow-hidden rounded-[2rem] ${tones[projectTone(project.slug)]} ${lead ? "md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)]" : ""}`}>
+    <article className={`group relative flex flex-col overflow-clip rounded-[2rem] ${tones[projectTone(project.slug)]} ${lead ? "md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)]" : ""}`}>
       <div className={`flex flex-col p-7 md:p-10 ${lead ? "md:py-14" : ""}`}>
         <h3 className="text-section">{project.title[locale]}</h3>
         <p className="mt-4 text-muted">{project.summary[locale]}</p>

@@ -46,6 +46,9 @@ for (const locale of ["ja", "en"]) {
         await image.scrollIntoViewIfNeeded();
         await expect.poll(() => image.evaluate((element: HTMLImageElement) => element.naturalWidth)).toBeGreaterThan(0);
       }
+      // Bringing a picture into view must not shift the contents of the panel that crops it.
+      const shifted = await page.evaluate(() => [...document.querySelectorAll("main *")].filter((element) => element.scrollTop > 0).map((element) => element.className));
+      expect(shifted).toEqual([]);
       expect(errors).toEqual([]);
     });
   }

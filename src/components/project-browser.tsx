@@ -105,7 +105,7 @@ export function ProjectBrowser({ projects }: { projects: ProjectListItem[] }) {
 function Cover({ project }: { project: ProjectListItem }) {
   const { image, title, slug, hasPage } = project;
   const tall = image && image.height > image.width;
-  const field = `flex aspect-[4/3] justify-center overflow-hidden rounded-[2rem] ${tones[projectTone(slug)]}`;
+  const field = `flex aspect-[4/3] min-h-0 justify-center overflow-clip rounded-[2rem] ${tones[projectTone(slug)]}`;
   const picture = image ? (
     <Image
       src={image.src}
