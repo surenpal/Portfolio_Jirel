@@ -142,7 +142,9 @@ test("the opening examples can be tried, changed and paused", async ({ page }) =
   await expect(page).toHaveURL(/\/en\/projects\/skycast$/);
 });
 
-test("the résumé downloads as a PDF in both languages", async ({ page }) => {
+test("the résumé downloads as a PDF in both languages", async ({ page, request }) => {
+  const header = (await request.get("/resume.pdf")).headers()["content-disposition"] ?? "";
+  expect(decodeURIComponent(header)).toContain("職務経歴書_ジレルスレンドラ.pdf");
   for (const [locale, name] of [
     ["ja", "職務経歴書（PDF）"],
     ["en", "Résumé in Japanese (PDF)"],
