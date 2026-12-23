@@ -77,7 +77,7 @@ export const sampleProjects: Project[] = [
   },
   {
     slug: "mela-shopping",
-    year: "2024",
+    year: "2025",
     title: { ja: "Mela Shopping", en: "Mela Shopping" },
     summary: {
       ja: "商品を探してからカート、注文完了までの流れを一通り実装したECサイト。",
@@ -302,10 +302,10 @@ export const sampleCareer: CareerEntry[] = [
     start: "2023-06",
     end: "2025-01",
     current: false,
-    title: { ja: "店舗マネージャー（小売業界）", en: "Store manager (retail)" },
+    title: { ja: "店舗責任者（小売業界）", en: "Store supervisor (retail)" },
     description: {
-      ja: "売上と在庫の管理、発注、スタッフの教育とシフト管理を担当。販売データをもとに在庫を見直し、売上を約10%伸ばしました。",
-      en: "I managed sales, stock, ordering, training and shifts. Adjusting stock from sales data raised sales by about 10%.",
+      ja: "売上と在庫の管理、発注、スタッフの教育とシフト管理を担当。販売数をもとに発注の量と時期を見直し、廃棄を減らす工夫をしました。",
+      en: "I managed sales, stock, ordering, training and shifts. I used sales figures to adjust when and how much we ordered, to reduce waste.",
     },
   },
   {
