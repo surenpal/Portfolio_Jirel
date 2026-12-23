@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import Image from "next/image";
 import { ContactBand } from "@/components/contact-band";
+import { DownloadIcon } from "@/components/icons";
 import { SkillList } from "@/components/skill-list";
 import { type CareerEntry, careerKinds } from "@/content/types";
 import { getCareer, getProfile, getProjects, getTechnologies } from "@/lib/content";
@@ -59,8 +60,9 @@ export default async function AboutPage({ params }: Props) {
               </p>
             ))}
             {profile.showResume && (
-              <a href="/resume.pdf" target="_blank" rel="noopener" className="button mt-8">
+              <a href="/resume.pdf" download="職務経歴書_ジレルスレンドラ.pdf" className="button mt-8">
                 {t("resume")}
+                <DownloadIcon />
               </a>
             )}
           </div>

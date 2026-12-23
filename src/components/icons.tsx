@@ -24,6 +24,12 @@ export const ExternalIcon = () => (
   </svg>
 );
 
+export const DownloadIcon = () => (
+  <svg {...base} width={18} height={18}>
+    <path d="M10 3v10M5.5 8.5 10 13l4.5-4.5M4 17h12" />
+  </svg>
+);
+
 export const ThemeIcon = () => (
   <svg {...base}>
     <circle cx="10" cy="10" r="7" />

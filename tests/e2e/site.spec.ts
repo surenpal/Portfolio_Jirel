@@ -1,3 +1,4 @@
+import { readFile } from "node:fs/promises";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { watchErrors } from "./helpers";
@@ -139,6 +140,21 @@ test("the opening examples can be tried, changed and paused", async ({ page }) =
 
   await demo.getByRole("link", { name: "See SkyCast" }).click();
   await expect(page).toHaveURL(/\/en\/projects\/skycast$/);
+});
+
+test("the résumé downloads as a PDF in both languages", async ({ page }) => {
+  for (const [locale, name] of [
+    ["ja", "職務経歴書（PDF）"],
+    ["en", "Résumé in Japanese (PDF)"],
+  ]) {
+    await page.goto(`/${locale}/about`);
+    const link = page.getByRole("link", { name });
+    await expect(link).toHaveAttribute("download", "職務経歴書_ジレルスレンドラ.pdf");
+    const started = page.waitForEvent("download");
+    await link.click();
+    const file = await readFile(await (await started).path());
+    expect(file.subarray(0, 5).toString()).toBe("%PDF-");
+  }
 });
 
 test("the phone menu opens, moves and closes with the keyboard", async ({ page }) => {
