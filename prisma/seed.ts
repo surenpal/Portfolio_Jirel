@@ -1,8 +1,9 @@
 import "dotenv/config";
+import { randomUUID } from "node:crypto";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { careerRow, profileRow, projectRow } from "../src/content/rows";
 import { sampleCareer, sampleProfile, sampleProjects, sampleTechnologies } from "../src/content/sample";
-import { PrismaClient } from "../src/generated/prisma/client";
+import { Prisma, PrismaClient } from "../src/generated/prisma/client";
 
 const connectionString = process.env.DATABASE_URL;
 if (!connectionString) throw new Error("Set DATABASE_URL before seeding");
@@ -16,29 +17,37 @@ async function main() {
     return;
   }
 
-  await prisma.$transaction(async (tx) => {
-    await tx.profile.create({ data: { id: 1, ...profileRow(sampleProfile) } });
-    await tx.technology.createMany({
-      data: sampleTechnologies.map((technology, sortOrder) => ({ ...technology, sortOrder })),
-    });
-    await tx.careerEntry.createMany({ data: sampleCareer.map(careerRow) });
-    for (const [index, project] of sampleProjects.entries()) {
-      await tx.project.create({
-        data: {
-          ...projectRow(project, index),
-          technologies: { connect: project.technologies.map((name) => ({ name })) },
-          images: {
-            create: project.images.map(({ alt, ...image }, sortOrder) => ({
-              ...image,
-              altJa: alt.ja,
-              altEn: alt.en,
-              sortOrder,
-            })),
-          },
-        },
-      });
-    }
-    await tx.contactMessage.create({
+  const technologies = sampleTechnologies.map((technology, sortOrder) => ({ ...technology, id: randomUUID(), sortOrder }));
+  const technologyId = new Map(technologies.map(({ id, name }) => [name, id]));
+  const projects = sampleProjects.map((project, index) => ({ project, row: { ...projectRow(project, index), id: randomUUID() } }));
+  const links = projects.flatMap(({ project, row }) =>
+    project.technologies.map((name) => {
+      const id = technologyId.get(name);
+      if (!id) throw new Error(`${project.slug} uses ${name}, which is not in the list of skills`);
+      return Prisma.sql`(${row.id}, ${id})`;
+    }),
+  );
+
+  // One statement per table, all or nothing. A Vercel build can be far from the database,
+  // and a long back-and-forth would run into the time limit of an interactive transaction.
+  await prisma.$transaction([
+    prisma.profile.create({ data: { id: 1, ...profileRow(sampleProfile) } }),
+    prisma.technology.createMany({ data: technologies }),
+    prisma.careerEntry.createMany({ data: sampleCareer.map(careerRow) }),
+    prisma.project.createMany({ data: projects.map(({ row }) => row) }),
+    prisma.projectImage.createMany({
+      data: projects.flatMap(({ project, row }) =>
+        project.images.map(({ alt, ...image }, sortOrder) => ({
+          ...image,
+          projectId: row.id,
+          altJa: alt.ja,
+          altEn: alt.en,
+          sortOrder,
+        })),
+      ),
+    }),
+    prisma.$executeRaw`INSERT INTO "_ProjectToTechnology" ("A", "B") VALUES ${Prisma.join(links)}`,
+    prisma.contactMessage.create({
       data: {
         name: "サンプル 花子",
         email: "hanako@example.com",
@@ -46,8 +55,8 @@ async function main() {
         body: "これは動作確認用のサンプルメッセージです。管理画面から削除できます。",
         locale: "ja",
       },
-    });
-  });
+    }),
+  ]);
   console.log("Seeded the profile, projects, skills, career and one sample message.");
 }
 
